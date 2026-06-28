@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoxFight.io</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- MAIN MENU -->
+  <div id="menu">
+    <div id="menu-inner">
+      <h1 class="logo">BOX<span>FIGHT</span></h1>
+      <p class="tagline">Build. Shoot. Dominate.</p>
+      <div class="menu-buttons">
+        <button id="btn-practice" class="menu-btn primary">🎯 Practice Mode</button>
+        <button id="btn-private" class="menu-btn secondary">🤖 Private Match vs Bot</button>
+      </div>
+      <div id="controls-hint">
+        <h3>Controls</h3>
+        <div class="hint-grid">
+          <span>WASD</span><span>Move</span>
+          <span>Mouse</span><span>Aim / Look</span>
+          <span>Left Click</span><span>Shoot / Place</span>
+          <span>Q</span><span>Wall</span>
+          <span>E</span><span>Ramp</span>
+          <span>C</span><span>Floor</span>
+          <span>R</span><span>Roof</span>
+          <span>F</span><span>Toggle Build Mode</span>
+          <span>G</span><span>Reset Structures</span>
+          <span>1-4</span><span>Switch Weapon</span>
+          <span>Space</span><span>Jump</span>
+          <span>Shift</span><span>Sprint</span>
+          <span>ESC</span><span>Menu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD (shown during gameplay) -->
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div id="player-health-wrap">
+        <label>YOU</label>
+        <div class="health-bar-bg"><div id="player-hp-bar" style="width:100%"></div></div>
+        <span id="player-hp-text">100</span>
+      </div>
+      <div id="round-info">
+        <div id="round-label">Round 1</div>
+        <div id="score-display">0 — 0</div>
+        <div id="mode-label">PRACTICE</div>
+      </div>
+      <div id="enemy-health-wrap">
+        <label id="enemy-label">BOT</label>
+        <div class="health-bar-bg"><div id="enemy-hp-bar" style="width:100%"></div></div>
+        <span id="enemy-hp-text">100</span>
+      </div>
+    </div>
+
+    <div id="hud-bottom">
+      <div id="left-hud">
+        <div id="mats-display">🪵 <span id="mat-count">500</span></div>
+        <div id="build-slots">
+          <div class="bslot active" data-piece="wall" id="bs-wall">⬜ Wall <kbd>Q</kbd></div>
+          <div class="bslot" data-piece="ramp" id="bs-ramp">📐 Ramp <kbd>E</kbd></div>
+          <div class="bslot" data-piece="floor" id="bs-floor">🟦 Floor <kbd>C</kbd></div>
+          <div class="bslot" data-piece="roof" id="bs-roof">🔳 Roof <kbd>R</kbd></div>
+        </div>
+      </div>
+      <div id="right-hud">
+        <div id="weapon-slots">
+          <div class="wslot active" id="ws1">🔫 AR</div>
+          <div class="wslot" id="ws2">💥 SG</div>
+          <div class="wslot" id="ws3">⚡ SMG</div>
+          <div class="wslot" id="ws4">🎯 SNP</div>
+        </div>
+        <div id="ammo-display">
+          <span id="ammo-count">30</span><span class="ammo-sep"> / </span><span id="ammo-reserve">90</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="crosshair">+</div>
+    <div id="hit-marker" class="hidden">✕</div>
+    <div id="build-mode-indicator" class="hidden">🔨 BUILD MODE</div>
+    <div id="kill-feed"></div>
+    <div id="reload-indicator" class="hidden">Reloading...</div>
+  </div>
+
+  <!-- ROUND OVER SCREEN -->
+  <div id="round-over" class="hidden">
+    <div id="round-over-box">
+      <h2 id="round-result-text">You Win!</h2>
+      <p id="round-score-text">Score: 1 — 0</p>
+      <button id="btn-next-round" class="menu-btn primary">▶ Next Round</button>
+      <button id="btn-quit" class="menu-btn secondary">← Quit to Menu</button>
+    </div>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/weapons.js"></script>
+  <script src="js/building.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
